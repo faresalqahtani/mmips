@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 – Spatial Resolution</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "ch4",
+  title: "Chapter 4 · Spatial Resolution",
+  intro: `<p>From the ebook: what spatial resolution is, and the five groups of factors that control it: patient, geometric, image receptor, digital image and display monitor.</p>`,
+  prev: ["chapter3.html", "Previous Chapter"],
+  next: ["chapter5.html", "Next Chapter"],
+  topics: [
+    {
+      title: "Definition, measurement and the five factor groups",
+      html: `
+<p><b>Spatial resolution</b> = the <b>structural sharpness</b> recorded in the image, i.e. the <b>detail</b>.</p>
+<ul>
+<li>Clear edges, little or no blur.</li>
+<li>The ability to show <b>two objects very close together</b> as separate, and very small parts or spaces (e.g. a tiny fracture line).</li>
+<li>Sharpness and blur are <b>inversely</b> related.</li>
+<li>Measured in <b>line pairs per millimetre (lp/mm)</b> with a line-pair test device.</li>
+<li>It is the detail <b>recorded</b>, not always the detail <b>visible</b>; scatter or poor contrast can hide it. <b>Contrast is a different factor.</b></li>
+</ul>
+<h3>Five factor groups</h3>
+<ol>
+<li><b>Patient</b>: OID, size, pathology, movement.</li>
+<li><b>Beam geometry</b>: SID, OID, focal spot size.</li>
+<li><b>Image receptor</b>: Dell size, Dell pitch, fill factor.</li>
+<li><b>Digital image</b>: pixel size, matrix size.</li>
+<li><b>Display monitor</b>: monitor pixel size, pixel pitch, matrix size.</li>
+</ol>
+<div class="box"><b>Best recipe</b>Large SID + small OID + small focal spot + no angles.</div>`,
+      quiz: [
+        ["Spatial resolution is the:", "Structural sharpness recorded in the image", "Brightness difference between areas", "Total number of grays", "Size distortion"],
+        ["Spatial resolution is measured in:", "Line pairs per millimetre", "Megapixels", "kVp", "Mbps"],
+        ["The relationship between sharpness and blur is:", "Inverse", "Direct", "None", "Equal"],
+        ["Which statement is true?", "An image can have good spatial resolution even if scatter hides some detail", "Contrast and spatial resolution are the same thing", "Spatial resolution is measured in kVp", "Blur increases sharpness"],
+        ["The ideal set-up for maximum spatial resolution is:", "Large SID, small OID, small focal spot, no angles", "Small SID, large OID, large focal spot", "Large OID and angled tube", "Small SID and large focal spot"]
+      ]
+    },
+    {
+      title: "Patient factors: OID, size, pathology, motion",
+      html: `
+<ul>
+<li><b>OID</b>: keep the patient <b>as close to the receptor as possible</b>. Short OID → less <b>penumbra</b> (blur) → higher resolution, and less magnification.
+<ul>
+<li>AP thoracic spine puts the spine closer to the IR than PA.</li>
+<li>A <b>PA chest</b> gives the sharpest heart because the heart is nearest the IR.</li>
+</ul></li>
+<li><b>Patient size</b>: an obese patient's soft tissue pushes the anatomy away → larger effective OID → lower resolution.</li>
+<li><b>Pathology</b>: a fracture or a swollen joint can stop the part touching the IR → larger OID.</li>
+<li><b>Compensate</b> by <b>increasing SID</b>, e.g. a lateral C-spine at <b>72 in</b> SID because its OID is large.</li>
+<li><b>Patient movement</b>: one of the most common causes of poor resolution (<b>motion blur</b>). Fix it with <b>clear instructions</b> (immobilize infants if needed) and <b>shorter exposure time</b>.</li>
+</ul>`,
+      quiz: [
+        ["Which chest projection shows the heart with the highest spatial resolution?", "PA, because the heart is closest to the IR", "AP", "Lateral with a large OID", "Oblique with tube angle"],
+        ["An obese patient has lower spatial resolution mainly because:", "The effective OID is larger", "The SID is smaller", "The focal spot is smaller", "The kVp is lower"],
+        ["Lateral cervical spine images are often taken at 72 inches SID because:", "The OID is very large in that position", "The patient is moving", "Contrast is low", "The focal spot is small"],
+        ["The best way to reduce all types of patient motion blur is:", "Decreasing exposure time", "Increasing OID", "Using a larger focal spot", "Increasing kVp only"],
+        ["A swollen sprained ankle decreases spatial resolution because it:", "Increases the OID", "Decreases the SID", "Adds contrast", "Decreases magnification"]
+      ]
+    },
+    {
+      title: "Geometric factors: SID, OID, focal spot, angulation, blur formula",
+      html: `
+<table>
+<tr><th>Factor</th><th>For sharper images</th><th>Why</th></tr>
+<tr><td><b>SID</b></td><td><b>Increase</b></td><td>Less penumbra (limited by room space and higher technique)</td></tr>
+<tr><td><b>OID</b></td><td><b>Decrease</b></td><td>Less room for the beam to diverge</td></tr>
+<tr><td><b>Focal spot</b></td><td><b>Small</b> (small filament)</td><td>Less penumbra, but <b>lower heat capacity</b>, so it can't be used for large exposures</td></tr>
+<tr><td><b>Angulation</b></td><td><b>None</b></td><td>Any angle effectively increases OID → more blur</td></tr>
+</table>
+<h3>Focal spot blur formula</h3>
+<div class="flow">Focal spot blur = (Focal spot size × OID) ÷ SOD      SOD = SID − OID</div>
+<div class="box"><b>Worked example</b>Focal spot 1 mm, SID 100 cm, OID 10 cm → SOD = 90 → blur = (1 × 10) ÷ 90 ≈ 0.11 mm.</div>`,
+      quiz: [
+        ["Increasing SID will:", "Decrease penumbra and increase spatial resolution", "Increase penumbra", "Decrease spatial resolution", "Increase magnification"],
+        ["Why can't the small filament be used for large exposures on large body parts?", "It has a lower heat capacity", "It makes images blurry", "It increases OID", "It decreases SID"],
+        ["Angling the tube, object or receptor:", "Increases blur and decreases spatial resolution", "Increases spatial resolution", "Has no effect", "Decreases OID"],
+        ["The formula for focal spot blur is:", "(Focal spot size × OID) ÷ SOD", "SID ÷ SOD", "Image size ÷ object size", "SID − OID"],
+        ["SOD equals:", "SID − OID", "SID + OID", "OID − SID", "SID × OID"]
+      ]
+    },
+    {
+      title: "Image receptor factors: Dell size, Dell pitch, fill factor",
+      html: `
+<p>The image receptor is a <b>matrix of thousands of tiny detector elements (Dells)</b> that measure the remnant beam.</p>
+<table>
+<tr><th>Factor</th><th>Meaning</th><th>Best for resolution</th></tr>
+<tr><td><b>Dell size</b></td><td>Size of each detector element</td><td><b>Very small</b> (e.g. 10 µm). A fracture line smaller than a Dell may be averaged away and lost.</td></tr>
+<tr><td><b>Dell pitch</b></td><td>Distance from one Dell to the next</td><td><b>Very small</b> (small gaps)</td></tr>
+<tr><td><b>Fill factor</b></td><td>The X-ray-sensitive fraction of each Dell</td><td><b>Large</b> (close to 100%)</td></tr>
+</table>
+<p>All three are <b>permanent characteristics</b>, so the operator <b>cannot</b> change them.</p>
+<div class="box"><b>Net analogy</b>Tiny threads (small Dells), tightly packed (small pitch), and every thread sensitive (large fill factor) catch the most detail.</div>`,
+      quiz: [
+        ["For maximum spatial resolution, detector elements should be:", "Very small", "Very large", "Widely spaced", "Low fill factor"],
+        ["Dell pitch is:", "The distance from one detector element to the next", "The size of one Dell", "The sensitive fraction of a Dell", "The monitor matrix"],
+        ["The fill factor is:", "The X-ray-sensitive portion of the Dell", "The distance between Dells", "The number of pixels on the monitor", "The grid ratio"],
+        ["A large fill factor results in:", "More detail and higher spatial resolution", "Larger gaps in information", "Lower resolution", "More magnification"],
+        ["Can the operator change the Dell size?", "No, it is a permanent characteristic of the receptor", "Yes, with kVp", "Yes, with windowing", "Yes, with SID"]
+      ]
+    },
+    {
+      title: "Digital image matrix and display monitor",
+      html: `
+<h3>Three different matrices</h3>
+<ol>
+<li><b>Image receptor matrix</b>: Dells.</li>
+<li><b>Digital image matrix</b>: pixels (the file that is stored and sent).</li>
+<li><b>Monitor matrix</b>: physical light-emitting pixels.</li>
+</ol>
+<h3>Digital image</h3>
+<ul>
+<li><b>Larger matrix → smaller pixels → higher resolution.</b></li>
+<li>Examples: 40×40 = very large pixels, very low resolution · 512×512 = high · 1024×1024 = very high.</li>
+<li>Each pixel shows <b>one shade of gray</b> (brightness level).</li>
+</ul>
+<h3>Display monitor (the last link)</h3>
+<ul>
+<li>A large <b>monitor matrix</b> (more pixels) shows more detail.</li>
+<li><b>3MP</b> = <b>ACR minimum</b> recommended for general radiography.</li>
+<li><b>5MP</b> = minimum for <b>mammography</b>, required by <b>federal law</b>.</li>
+<li><b>Pixel pitch</b> (distance between monitor pixels) should be <b>small</b>.</li>
+<li>Check monitors routinely with the <b>SMPTE test pattern</b>; a monitor that fails is removed from service.</li>
+</ul>`,
+      quiz: [
+        ["As matrix size increases, pixel size:", "Decreases", "Increases", "Stays the same", "Doubles"],
+        ["Which matrix gives the highest spatial resolution?", "1024 × 1024", "512 × 512", "40 × 40", "256 × 256"],
+        ["The minimum monitor recommended by the ACR for general radiography is:", "3MP", "5MP", "1MP", "10MP"],
+        ["The minimum monitor for mammography required by federal law is:", "5MP", "3MP", "2MP", "1MP"],
+        ["Which test pattern is used to check monitor spatial resolution?", "SMPTE", "GSDF", "LUT", "VOI"]
+      ]
+    }
+  ],
+  review: [
+    ["High spatial resolution is described as:", "High detail, high sharpness, low blur", "Low detail, high blur", "High contrast only", "Long grayscale"],
+    ["In a shoulder image, spatial resolution lets you see:", "A tiny fracture line separating a bone fragment", "The patient's name", "The exposure index", "Monitor brightness"],
+    ["Which is NOT one of the five factor groups for spatial resolution?", "Contrast media", "Patient factors", "Image receptor factors", "Digital display factors"],
+    ["Blur caused by geometry is called:", "Penumbra", "Fog", "Grayscale", "Histogram"],
+    ["Decreasing OID:", "Decreases penumbra and increases spatial resolution", "Increases magnification", "Decreases spatial resolution", "Has no effect"],
+    ["Which projection places the thoracic spine closer to the IR?", "AP", "PA", "Lateral with large OID", "Oblique"],
+    ["Manual immobilization is needed for patients who:", "Cannot follow instructions, such as infants", "Are tall", "Are thin", "Have high contrast"],
+    ["Selecting a large filament gives:", "A larger focal spot and more penumbra", "A smaller focal spot", "Less blur", "Higher resolution"],
+    ["Any increase in tube, object or receptor angle effectively increases the:", "OID", "SID", "Fill factor", "Matrix size"],
+    ["With a 2 mm focal spot, OID 20 cm and SID 100 cm, the focal spot blur is:", "0.5 mm", "0.2 mm", "2 mm", "10 mm"],
+    ["If a fracture line is smaller than the detector element:", "The detail may be lost because it is averaged", "It is magnified", "It becomes high contrast", "It is always seen"],
+    ["A large Dell pitch results in:", "Large gaps in information and lower resolution", "Higher resolution", "More contrast", "Less magnification"],
+    ["An image receptor with 10 µm detector elements will produce:", "Very high spatial resolution", "Very low resolution", "More magnification", "Lower contrast"],
+    ["All the pixels in a digital image together are called the:", "Matrix", "Histogram", "LUT", "Fill factor"],
+    ["Each pixel displays:", "Only one shade of gray", "All shades of gray", "Colour only", "Two brightness levels"],
+    ["The very last factor affecting spatial resolution is the:", "Display monitor", "X-ray tube", "Patient", "Grid"],
+    ["Monitors are named by their number of:", "Megapixels", "kVp", "Line pairs", "Grids"],
+    ["A small monitor pixel pitch results in:", "Smaller gaps, more detail and higher resolution", "Larger gaps", "Lower resolution", "More magnification"],
+    ["If a PACS monitor fails a spatial resolution check, it should be:", "Removed from service and replaced", "Kept for mammography", "Used at night only", "Recalibrated with a LUT"],
+    ["Pixel size and matrix size belong to which factor group?", "Digital image factors", "Patient factors", "Geometric factors", "Contrast factors"]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

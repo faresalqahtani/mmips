@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 – Distortion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "ch5",
+  title: "Chapter 5 · Distortion: Magnification and Shape",
+  intro: `<p>From the ebook: magnification (size) distortion with its formulas and worked example, and shape distortion (foreshortening, elongation, Law of Isometry).</p>`,
+  prev: ["chapter4.html", "Previous Chapter"],
+  next: ["final.html", "Next: Final Practice"],
+  topics: [
+    {
+      title: "Magnification (size) distortion",
+      html: `
+<p><b>Magnification</b> = the size difference between the real anatomy and its image. It is <b>unavoidable</b> because the X-ray beam <b>diverges</b>, so the shadow is <b>always bigger</b> than the object, and the <b>MF is always greater than 1</b>.</p>
+<p>It matters because it can cause misdiagnosis, e.g. a false <b>cardiomegaly</b> (enlarged heart).</p>
+<table>
+<tr><th>Factor</th><th>Relationship</th><th>To reduce magnification</th></tr>
+<tr><td>SID</td><td>Inverse</td><td><b>Increase</b> SID</td></tr>
+<tr><td>OID</td><td>Direct</td><td><b>Decrease</b> OID</td></tr>
+<tr><td>SOD</td><td>Inverse</td><td><b>Increase</b> SOD</td></tr>
+</table>
+<p>Anatomy hit by <b>central</b> photons is magnified less; anatomy hit by the <b>divergent edges</b> of the beam is magnified more.</p>
+<h3>Formulas</h3>
+<div class="flow">MF = Image size ÷ Object size      MF = SID ÷ SOD      Object size = Image size ÷ MF</div>
+<div class="box"><b>Worked example</b>SID 75 in, OID 4 in → SOD = 71 → MF = 75 ÷ 71 = 1.056. Heart image 12 cm → real width = 12 ÷ 1.056 = <b>11.36 cm</b>.</div>
+<div class="box"><b>Shadow puppet</b>Light closer to the hand (short SID) → bigger shadow. Hand closer to the wall (small OID) → smaller shadow.</div>`,
+      quiz: [
+        ["Magnification is unavoidable because the X-ray beam:", "Diverges", "Is monochromatic", "Is filtered", "Travels slowly"],
+        ["The magnification factor is always:", "Greater than 1", "Less than 1", "Exactly 1", "Zero"],
+        ["To reduce magnification you should:", "Increase SID and decrease OID", "Decrease SID and increase OID", "Increase OID", "Angle the tube"],
+        ["With SID 40 in and OID 8 in, the MF is:", "1.25", "5", "0.8", "1.5"],
+        ["If MF = 1.2 and the image measures 24 mm, the object size is:", "20 mm", "28.8 mm", "24 mm", "12 mm"]
+      ]
+    },
+    {
+      title: "Shape distortion: foreshortening and elongation",
+      html: `
+<p>Shape distortion happens when the <b>tube, receptor or anatomy are out of alignment</b>, so anatomy looks shorter or longer than it really is.</p>
+<table>
+<tr><th></th><th>Foreshortening</th><th>Elongation</th></tr>
+<tr><td>Looks</td><td><b>Shorter</b></td><td><b>Longer / stretched</b></td></tr>
+<tr><td>Cause</td><td>Anatomy <b>not parallel</b> to the IR</td><td><b>Tube or IR angulation</b></td></tr>
+<tr><td>Fix</td><td>Proper positioning; <b>Law of Isometry</b></td><td>Proper beam alignment</td></tr>
+</table>
+<ul>
+<li><b>Example fix:</b> inverting the toes for a hip image rotates the femur so the <b>femoral neck is parallel</b> to the IR.</li>
+<li><b>Law of Isometry:</b> angle the CR <b>half</b> of the angle between the object and the IR. Femur at 30° → CR <b>15°</b>.</li>
+</ul>
+<h3>Intentional shape distortion</h3>
+<ul>
+<li><b>Sternum</b> taken obliquely: shows the joint better and moves the spine off the sternum.</li>
+<li><b>Towne's view</b> of the skull: tube angled <b>30°</b> to help find skull fractures.</li>
+</ul>`,
+      quiz: [
+        ["Foreshortening occurs when:", "The anatomy is not parallel to the image receptor", "The tube is angled", "SID is increased", "The focal spot is small"],
+        ["Elongation is caused by:", "X-ray tube or image receptor angulation", "Anatomy not parallel to the IR", "Short exposure time", "A large matrix"],
+        ["The Law of Isometry says the CR should be angled:", "Half the angle between the object and the IR", "Equal to the object angle", "Double the object angle", "Always 30 degrees"],
+        ["A femur lies at 40° to the IR. Using the Law of Isometry, the CR should be angled:", "20 degrees", "40 degrees", "10 degrees", "80 degrees"],
+        ["Towne's view of the skull intentionally uses a tube angle of:", "30 degrees", "15 degrees", "45 degrees", "0 degrees"]
+      ]
+    }
+  ],
+  review: [
+    ["Magnification distortion is also called:", "Size distortion", "Shape distortion", "Penumbra", "Fog"],
+    ["A false diagnosis of cardiomegaly can be caused by:", "Magnification", "Low contrast", "High kVp", "Small Dells"],
+    ["The relationship between OID and magnification is:", "Direct", "Inverse", "None", "Random"],
+    ["The relationship between SID and magnification is:", "Inverse", "Direct", "None", "Equal"],
+    ["Increasing SOD will:", "Decrease magnification", "Increase magnification", "Not change magnification", "Cause elongation"],
+    ["Anatomy that interacts with photons at the divergent edges of the beam is:", "Magnified more", "Magnified less", "Not magnified", "Foreshortened only"],
+    ["MF = 1.5 means:", "The image is 1.5× larger than the object", "The object is 1.5× larger than the image", "No magnification", "Shape distortion"],
+    ["SID 72 in and OID 12 in. The SOD is:", "60 in", "84 in", "6 in", "72 in"],
+    ["SID 72 in and OID 12 in. The MF is:", "1.2", "6", "0.83", "1.5"],
+    ["An image of a kidney measures 15 cm with MF 1.25. Its actual size is:", "12 cm", "18.75 cm", "15 cm", "10 cm"],
+    ["In the ebook example, the 12 cm heart image's actual width was:", "11.36 cm", "12.67 cm", "10 cm", "13 cm"],
+    ["Moving the flashlight closer to the hand in the shadow-puppet analogy represents:", "Decreasing SID, so more magnification", "Increasing SID", "Decreasing OID", "Angling the tube"],
+    ["Shape distortion results from:", "Misalignment of tube, receptor or anatomy", "Beam divergence alone", "High kVp", "Large fill factor"],
+    ["Which describes foreshortening?", "Anatomy appears shorter than it is", "Anatomy appears longer", "Anatomy appears larger in all directions", "Anatomy appears blurry from motion"],
+    ["As tube or IR angulation increases, elongation:", "Increases", "Decreases", "Stays the same", "Disappears"],
+    ["Inverting the toes for a hip X-ray avoids foreshortening of the:", "Femoral neck", "Patella", "Tibia", "Iliac crest"],
+    ["The Law of Isometry is used when:", "The patient cannot be positioned parallel to the IR", "The SID is too long", "The kVp is too high", "The monitor is 3MP"],
+    ["Why is the sternum sometimes imaged obliquely on purpose?", "To show the joint better and move the spine off it", "To reduce dose", "To increase magnification", "To lower contrast"],
+    ["Which factor does NOT directly control magnification?", "Focal spot size", "SID", "OID", "SOD"],
+    ["Angulation causes which type of distortion?", "Shape distortion (elongation)", "Size distortion only", "Contrast loss", "Grayscale change"]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

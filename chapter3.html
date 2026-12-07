@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 – Contrast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "ch3",
+  title: "Chapter 3 · Contrast and Grayscale",
+  intro: `<p>From the ebook: what contrast is, how it relates to grayscale, how kVp, grids and collimation affect it, subject contrast, and the digital factors (histogram, LUT, windowing, GSDF) that matter most.</p>`,
+  prev: ["chapter2.html", "Previous Chapter"],
+  next: ["chapter4.html", "Next Chapter"],
+  topics: [
+    {
+      title: "Contrast and grayscale",
+      html: `
+<p><b>Image contrast</b> = the <b>visible difference in brightness between two adjacent areas</b> in the image. It decides how our eyes see different structures; an image needs the right amount for diagnosis.</p>
+<ul>
+<li><b>Low contrast</b>: very small brightness difference. With <b>no contrast</b>, everything is the same shade of gray.</li>
+<li><b>High contrast</b>: big brightness difference; structures are easy to see.</li>
+</ul>
+<p><b>Grayscale</b> = the <b>total brightness levels</b> visible. Contrast and grayscale are <b>inversely</b> related.</p>
+<table>
+<tr><th>Contrast</th><th>Grayscale</th><th>Appearance</th></tr>
+<tr><td><b>High</b></td><td><b>Short</b> scale</td><td>Few grays, a lot of black and white</td></tr>
+<tr><td><b>Low</b></td><td><b>Long</b> scale</td><td>Many grays, little black and white</td></tr>
+</table>
+<div class="box"><b>Radio analogy</b>Long scale (low contrast) = many soft, similar sounds. Short scale (high contrast) = only the loud extremes, white and black.</div>`,
+      quiz: [
+        ["Image contrast is the visible difference in brightness between:", "Two adjacent areas", "Two different patients", "The tube and the receptor", "Two monitors"],
+        ["The relationship between contrast and grayscale is:", "Inverse", "Direct", "None", "Equal"],
+        ["A high contrast image has a:", "Short grayscale", "Long grayscale", "No grayscale", "Infinite grayscale"],
+        ["An image with many shades of gray and little black and white has:", "Low contrast (long scale)", "High contrast (short scale)", "No grayscale", "High spatial resolution"],
+        ["If an image has no contrast, all structures are:", "The same shade of gray", "Pure black and white", "Magnified", "Elongated"]
+      ]
+    },
+    {
+      title: "Procedural factors and contrast: kVp, grids, collimation",
+      html: `
+<p>Contrast comes from <b>signal differences in the remnant beam</b> (<b>differential attenuation</b>). In digital radiography, procedural factors have <b>only a small influence</b> because <b>computer processing is the most important factor</b>.</p>
+<h3>kVp</h3>
+<ul>
+<li><b>Too high kVp</b> over-penetrates the part, giving very small signal differences, which degrades contrast.</li>
+<li>Higher kVp also produces <b>more scatter</b>, a "fog" of noise that <b>lowers contrast</b>.</li>
+<li>Overall, kVp changes have only a <b>very tiny effect</b>; <b>decreasing kVp gives a small increase in contrast</b>.</li>
+</ul>
+<h3>Grids</h3>
+<ul>
+<li>Placed <b>between the patient and the receptor</b> to <b>absorb scatter</b>.</li>
+<li>They <b>do not reduce scatter production</b> in the patient; they remove it from the beam.</li>
+<li><b>Increasing contrast is the reason grids are used.</b> A higher grid ratio means less scatter and more contrast.</li>
+<li><b>Disadvantage:</b> higher technique, so a <b>higher patient dose</b>.</li>
+</ul>
+<h3>Collimation</h3>
+<p>Also affects image contrast (tighter collimation means less scatter).</p>`,
+      quiz: [
+        ["In digital radiography, the most important factor determining image contrast is:", "Computer processing", "kVp", "Grid ratio", "SID"],
+        ["Increasing kVp increases the proportion of:", "Scatter radiation", "Spatial resolution", "Magnification", "Fill factor"],
+        ["Grids increase contrast because they:", "Absorb scatter before it reaches the receptor", "Reduce scatter production in the patient", "Increase kVp", "Shorten the SID"],
+        ["A disadvantage of a higher grid ratio is:", "Increased patient dose", "Lower contrast", "More scatter", "Lower kVp"],
+        ["Decreasing kVp would cause:", "A small increase in contrast", "A large decrease in contrast", "No change ever", "Elongation"]
+      ]
+    },
+    {
+      title: "Subject contrast and patient factors",
+      html: `
+<p><b>Subject contrast</b> = the size of the <b>signal difference in the remnant beam</b> caused by the different absorption of the patient's tissues.</p>
+<ul>
+<li><b>High subject contrast:</b> the <b>chest</b> (air in the lungs, then muscle and heart, then bone).</li>
+<li><b>Low subject contrast:</b> the <b>abdomen</b> (organs of similar density).</li>
+<li><b>Bigger patient (obesity)</b> → absorption becomes more alike → <b>lower</b> subject contrast.</li>
+</ul>
+<table>
+<tr><th>Decrease subject contrast (adds fluid)</th><th>Increase subject contrast (adds air/gas)</th></tr>
+<tr><td>Ascites · pneumonia · aspiration · pleural effusion</td><td>Bowel obstruction · COPD · pneumothorax</td></tr>
+</table>
+<p><b>Contrast media</b> (iodine, barium, air) are given <b>on purpose to increase subject contrast</b>, e.g. a barium enema.</p>
+<p>Subject contrast <b>becomes</b> image contrast, but only approximately: computer processing still controls the final image contrast.</p>
+<div class="box"><b>Chef analogy</b>Subject contrast = the raw ingredients. Computer processing = the skilled chef who makes a great dish even from similar ingredients.</div>`,
+      quiz: [
+        ["Which body region has high subject contrast?", "Chest", "Abdomen", "Obese abdomen", "Ascitic abdomen"],
+        ["As patient size increases, subject contrast:", "Decreases", "Increases", "Stays the same", "Doubles"],
+        ["Which pathology increases subject contrast?", "Pneumothorax", "Pneumonia", "Ascites", "Pleural effusion"],
+        ["Which pathology decreases subject contrast?", "Pleural effusion", "COPD", "Bowel obstruction", "Pneumothorax"],
+        ["Barium, iodine and air are used to:", "Increase subject contrast", "Decrease subject contrast", "Reduce magnification", "Increase SID"]
+      ]
+    },
+    {
+      title: "Digital factors: histogram, LUT, windowing and GSDF",
+      html: `
+<p>Digital image factors happen <b>in the computer after the exposure</b> and are the <b>most important influence on contrast</b>.</p>
+<h3>A. Computer processing</h3>
+<ul>
+<li><b>Histogram</b>: a graph of all exposure values captured by the detector.</li>
+<li><b>Histogram analysis</b> (exposure recognition): finds the <b>values of interest (VOI)</b> that belong to the anatomy and <b>excludes</b> values such as air outside the patient or the collimator leaves.</li>
+<li><b>Lookup table (LUT)</b>: a mathematical process that converts <b>low-contrast raw data into high-contrast image data</b>.</li>
+<li>The operator must select the <b>correct protocol</b> (chest, knee…). The wrong protocol gives the wrong VOI and LUT, so the contrast looks wrong.</li>
+</ul>
+<h3>B. Post-processing: windowing</h3>
+<ul>
+<li><b>Window width = contrast</b> displayed. It changes the display only, not the file.</li>
+<li><b>Decrease</b> window width → less gray → <b>more contrast</b>.</li>
+<li><b>Increase</b> window width → more gray → <b>less contrast</b>.</li>
+<li>Usually used by the <b>radiologist</b>.</li>
+</ul>
+<h3>C. Monitor calibration</h3>
+<p><b>GSDF</b> (Grayscale Standard Display Function) = the calibration so <b>all monitors show the same image with the same contrast</b>.</p>`,
+      quiz: [
+        ["The graph of all exposure values captured by the detector is the:", "Histogram", "LUT", "GSDF", "Matrix"],
+        ["Histogram analysis identifies the:", "Values of interest (VOI)", "Focal spot size", "Grid ratio", "SID"],
+        ["The process that converts low-contrast raw data into high-contrast image data is the:", "Lookup table (LUT)", "Grid", "Collimator", "SMPTE pattern"],
+        ["Decreasing the window width will:", "Increase displayed contrast", "Decrease displayed contrast", "Increase magnification", "Change the raw file"],
+        ["The calibration that makes all monitors display the same contrast is the:", "GSDF", "LUT", "VOI", "MF"]
+      ]
+    }
+  ],
+  review: [
+    ["High contrast images show:", "Obvious differences in brightness between structures", "Many similar grays", "No black or white", "Blurry edges"],
+    ["A low contrast image is said to have a:", "Long scale", "Short scale", "No scale", "Matrix scale"],
+    ["Image contrast is created by signal differences in the remnant beam, called:", "Differential attenuation", "Penumbra", "Fill factor", "Magnification"],
+    ["Too-high kVp makes the part:", "Over-penetrated with very small signal differences", "Under-penetrated", "Magnified", "Elongated"],
+    ["Scatter radiation acts like a:", "Fog that lowers contrast", "Filter that raises contrast", "Grid", "Lens"],
+    ["Grids are placed:", "Between the patient and the image receptor", "Between the tube and the patient", "Inside the monitor", "Behind the receptor"],
+    ["Increasing grid ratio:", "Decreases scatter reaching the receptor and increases contrast", "Increases scatter", "Lowers patient dose", "Has no effect"],
+    ["Why are grids used?", "To increase contrast", "To decrease dose", "To magnify anatomy", "To reduce SID"],
+    ["The abdomen tends to have:", "Low subject contrast", "High subject contrast", "No subject contrast", "Infinite contrast"],
+    ["COPD increases subject contrast because it:", "Adds air to the lungs", "Adds fluid", "Adds barium", "Adds fat"],
+    ["Pneumonia reduces chest subject contrast because it:", "Adds fluid to the lungs", "Adds air", "Adds bone", "Adds barium"],
+    ["A barium enema increases subject contrast because barium:", "Attenuates more radiation than abdominal tissue", "Is less dense than tissue", "Removes scatter", "Shortens exposure time"],
+    ["Which statement is true about subject and image contrast in digital imaging?", "Computer processing is still the most important factor for final image contrast", "Subject contrast exactly equals image contrast", "kVp is the most important factor", "Grids control all contrast"],
+    ["Values such as air outside the anatomy and collimator leaves are:", "Excluded by histogram analysis", "Included in the grayscale", "Used to make the LUT", "Added by windowing"],
+    ["If the technologist selects a \"knee\" protocol for a chest X-ray, the likely result is:", "Inappropriate contrast", "Better spatial resolution", "Less magnification", "No change"],
+    ["Window width describes the:", "Contrast displayed in the image", "Brightness only", "Spatial resolution", "Magnification"],
+    ["Increasing window width results in:", "More gray and lower contrast", "More black and white", "Higher contrast", "A smaller file"],
+    ["Does windowing change the image data in the digital file?", "No, only how it displays", "Yes, permanently", "Only the raw data", "Only the histogram"],
+    ["The window width tool is generally used by the:", "Radiologist", "Patient", "Receptionist", "Physicist only"],
+    ["Digital factors controlling image contrast include:", "Computer processing, post-processing and monitor calibration", "SID, OID and SOD", "Dell size, pitch and fill factor", "Hub, bridge and router"]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

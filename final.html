@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice – MIMPS and Image Quality</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "final",
+  title: "Final Exam Practice",
+  intro: `<p>50 new multiple-choice questions mixing all five chapters, including calculation questions, then 20 short-answer questions with model answers.</p>
+<div class="box"><b>Jump to</b><a href="#mcq">50 MCQ</a> · <a href="#short">20 Short answers</a></div>`,
+  prev: ["chapter5.html", "Previous Chapter"],
+  next: ["index.html", "Back to Home"],
+  finalQuiz: [
+    ["Why was PACS renamed MIMPS?", "Processing and review software is still FDA-regulated, while storage-only software no longer is", "Because film came back", "Because DICOM was banned", "Because the EMR replaced it"],
+    ["A CT scanner sends images to MIMPS. In MIMPS terms, the CT scanner is an:", "Acquisition device", "Archive server", "EMR", "Broker"],
+    ["A new patient is booked for a knee X-ray and gets an accession number. Which system did this?", "RIS", "HIS", "EMR", "Hub"],
+    ["A hospital's billing, bed management and admissions data are handled by the:", "HIS", "RIS", "DICOM", "Workstation"],
+    ["A family doctor's full patient chart is kept in an:", "EMR", "RIS", "Archive server", "LUT"],
+    ["A GE X-ray unit and a Siemens MIMPS can share images because both use:", "DICOM", "HL7 only", "The same hub", "The same EMR"],
+    ["Images from last week are on fast-access storage; images from 5 years ago are on another tier. These are:", "Short-term and long-term storage", "LAN and WAN", "Intranet and extranet", "Hub and router"],
+    ["Which device passes MIMPS information to and from the HIS, RIS and EMR?", "MIMPS broker", "Hub", "Grid", "Monitor"],
+    ["A single clinic with all computers in one building most likely uses a:", "LAN", "WAN", "Internet-only network", "Cloud-only network"],
+    ["Five hospitals in different cities share one image system. This is a:", "WAN", "LAN", "Intranet only", "Hub"],
+    ["A hospital network that lets the radiology department share images with its own ER is an:", "Intranet", "Extranet", "Internet", "Bridge"],
+    ["A hospital sets up a managed network that lets an outside imaging centre connect in a limited way. This is an:", "Extranet", "Intranet", "Internet", "LAN"],
+    ["A network device that sends all data to every connected computer without checking it is a:", "Hub", "Bridge", "Router", "Server"],
+    ["Which network switch gives the strongest security?", "Router", "Hub", "Bridge", "Extranet"],
+    ["Two radiologists try to open the same exam at the same time on a server-based MIMPS. What happens?", "Only one can open it at a time", "Both open it", "The exam is deleted", "It moves to the cloud"],
+    ["A radiologist views an exam at home on her laptop through the cloud. A limitation is that it is:", "Not diagnostic quality", "Always diagnostic quality", "Impossible", "Not HIPAA compliant by design"],
+    ["The hospital's internet slows down. Its cloud-based MIMPS will be:", "Slower", "Faster", "Unaffected", "More secure"],
+    ["An image with mostly black and white and few grays has:", "High contrast, short scale", "Low contrast, long scale", "No contrast", "High magnification"],
+    ["An abdomen image shows many similar shades of gray. It has:", "Low contrast, long scale", "High contrast, short scale", "High spatial resolution", "Elongation"],
+    ["A technologist increases kVp a lot for a hand. The main effect on the raw signal is:", "Over-penetration with smaller signal differences and more scatter", "Higher contrast", "Less scatter", "More magnification"],
+    ["Why does a technologist use a grid for a large abdomen?", "To absorb scatter and increase contrast", "To reduce scatter production in the patient", "To lower dose", "To reduce magnification"],
+    ["Switching from an 8:1 to a 12:1 grid will:", "Increase contrast and increase patient dose", "Decrease contrast", "Lower dose", "Have no effect"],
+    ["A patient with a large pleural effusion will show:", "Decreased subject contrast in the chest", "Increased subject contrast", "No change", "Higher spatial resolution"],
+    ["A patient with a pneumothorax will show:", "Increased subject contrast", "Decreased subject contrast", "Shape distortion", "Lower resolution"],
+    ["An obese patient's abdomen will have:", "Lower subject contrast", "Higher subject contrast", "No subject contrast change", "Higher spatial resolution"],
+    ["A barium enema is given mainly to:", "Increase subject contrast of the bowel", "Reduce dose", "Reduce magnification", "Increase SID"],
+    ["The step that finds the values of interest and ignores air outside the patient is:", "Histogram analysis", "Windowing", "GSDF", "Collimation"],
+    ["A chest X-ray processed using the 'hand' protocol looks wrong. The likely cause is:", "The wrong values of interest and LUT were applied", "Too much SID", "A small focal spot", "A large matrix"],
+    ["The radiologist narrows the window width. The image will show:", "More black and white (higher contrast)", "More gray (lower contrast)", "More magnification", "Less sharpness"],
+    ["Two PACS reading monitors show the same image with the same contrast because of:", "GSDF calibration", "The LUT", "The histogram", "The grid"],
+    ["An image is sharp but scatter hides some fine lines. Its spatial resolution is:", "Still good, the detail is recorded but not fully visible", "Automatically poor", "Equal to its contrast", "Zero"],
+    ["Spatial resolution is tested by finding the smallest distinguishable lines on a:", "Line-pair test device (lp/mm)", "SMPTE monitor pattern only", "Histogram", "Grid"],
+    ["For the sharpest heart on a chest X-ray, use a:", "PA projection", "AP projection", "Lateral with large OID", "Angled projection"],
+    ["A child keeps moving during a wrist X-ray. Best fixes include:", "Immobilization and shorter exposure time", "Longer exposure time", "Larger OID", "Higher grid ratio"],
+    ["Selecting the small focal spot will:", "Decrease penumbra and increase spatial resolution", "Increase penumbra", "Increase magnification", "Increase heat capacity"],
+    ["Focal spot 1.2 mm, SID 100 cm, OID 20 cm. Focal spot blur =", "0.3 mm", "0.24 mm", "1.5 mm", "6 mm"],
+    ["Which change gives MORE blur?", "Angling the tube", "Increasing SID", "Decreasing OID", "Using a small focal spot"],
+    ["A receptor with smaller detector elements gives:", "Higher spatial resolution", "Lower spatial resolution", "More magnification", "Lower contrast"],
+    ["A receptor where only a small part of each Dell is X-ray sensitive has a:", "Small fill factor and lower resolution", "Large fill factor", "Small pitch", "Large matrix"],
+    ["Which receptor factors can the technologist change?", "None, they are permanent characteristics", "Dell size only", "Fill factor only", "Pitch only"],
+    ["An image stored as 2048 × 2048 compared to 512 × 512 has:", "Smaller pixels and higher spatial resolution", "Larger pixels", "Lower resolution", "Lower contrast"],
+    ["A mammography reading room installs 3MP monitors. Is that acceptable?", "No, federal law requires at least 5MP", "Yes, 3MP is the mammo minimum", "Yes, any monitor works", "No, 10MP is required"],
+    ["A PACS monitor fails the SMPTE test. The correct action is:", "Remove it from service and replace it", "Increase window width", "Change the LUT", "Keep using it"],
+    ["SID 40 in, OID 5 in. The magnification factor is:", "1.14", "8", "0.875", "1.5"],
+    ["An object image measures 30 mm with MF 1.5. Actual size =", "20 mm", "45 mm", "30 mm", "15 mm"],
+    ["To minimize magnification of a structure, you should:", "Place it as close to the IR as possible and use a long SID", "Increase OID", "Shorten SID", "Angle the receptor"],
+    ["A scaphoid lies at 20° to the IR and the patient cannot move. Using the Law of Isometry, angle the CR:", "10 degrees", "20 degrees", "40 degrees", "5 degrees"],
+    ["The tube is angled while the IR is parallel to the anatomy. The anatomy will look:", "Elongated", "Foreshortened", "Smaller", "Unchanged"],
+    ["The femoral neck appears short on an AP hip because the toes were not inverted. This is:", "Foreshortening", "Elongation", "Magnification", "Penumbra"],
+    ["Which projection uses intentional shape distortion with a 30° tube angle to show skull fractures?", "Towne's view", "PA chest", "Lateral C-spine", "AP knee"]
+  ],
+  shortAnswers: [
+    ["What does MIMPS stand for, and why did PACS become MIMPS?", "Medical Image Management & Processing System. Under the 21st Century Cures Act, software only for image and information storage/archiving is no longer FDA-regulated, but software for processing, manipulation and review is still regulated. The new name reflects that regulated management and processing role."],
+    ["List the four components of MIMPS.", "Acquisition devices (e.g. X-ray room, CT scanner), the workstation, the network, and archive servers."],
+    ["Compare the RIS, HIS and EMR.", "<b>RIS:</b> registers patients for exams, feeds work lists, generates accession numbers. <b>HIS:</b> manages operational and healthcare data for the wider clinical setting. <b>EMR:</b> contains all standard medical and clinical data gathered in one provider's office (e.g. Cerner, Epic)."],
+    ["Describe DICOM.", "Digital Imaging & Communications in Medicine: designed to function on all MIMPS systems, acts as a universal language between equipment and software, and is HIPAA compliant."],
+    ["Compare a LAN and a WAN.", "<b>LAN:</b> single organization, information doesn't travel far, stronger security, small facility. <b>WAN:</b> multiple organizations, information travels far, lower security, larger facility."],
+    ["Define intranet, extranet and internet.", "<b>Intranet:</b> connections inside an organization. <b>Extranet:</b> internally managed, limited connectivity, connections beyond an organization. <b>Internet:</b> connections between an organization and computers around the world."],
+    ["Compare a hub, a bridge and a router.", "<b>Hub:</b> passive, lets all connected computers send/receive data, low security. <b>Bridge:</b> active, examines and filters all data, medium security. <b>Router:</b> examines and filters data and limits its scope by identifying sender and recipient, high security."],
+    ["Compare server-based and cloud-based MIMPS.", "<b>Server-based:</b> MIMPS servers and reading stations; any exam opens from any workstation, only one radiologist per exam at a time, priors immediately available. <b>Cloud-based:</b> also accessible from any computer with internet, but not diagnostic quality on ordinary computers; speed depends on internet speed."],
+    ["Define image contrast and explain its relationship to grayscale.", "Contrast is the visible difference in brightness between adjacent areas. It is inversely related to grayscale: high contrast = short scale (few grays, much black/white); low contrast = long scale (many grays)."],
+    ["Explain how kVp and grids affect image contrast.", "Higher kVp over-penetrates and produces more scatter, lowering contrast slightly (decreasing kVp gives a small increase). Grids absorb scatter between the patient and IR, increasing contrast; a higher grid ratio gives more contrast but needs higher technique and more dose. In digital imaging these effects are small compared with computer processing."],
+    ["Define subject contrast and give two pathologies that increase it and two that decrease it.", "The signal difference in the remnant beam caused by different tissue absorption. Increase: bowel obstruction, COPD, pneumothorax. Decrease: ascites, pneumonia, aspiration, pleural effusion."],
+    ["Explain histogram analysis and the LUT.", "Histogram analysis evaluates the raw exposure histogram, keeps the values of interest (anatomy) and excludes irrelevant values (air, collimator edges). The LUT then mathematically converts the low-contrast raw data into high-contrast image data. The correct anatomy protocol must be chosen."],
+    ["Explain windowing and the GSDF.", "Window width controls displayed contrast without changing the file: narrower = less gray, higher contrast; wider = more gray, lower contrast. GSDF is the monitor calibration that makes all monitors show the same image with the same contrast."],
+    ["Define spatial resolution and its unit, and list the five factor groups.", "The structural sharpness (detail) recorded in the image, measured in line pairs per mm. Factor groups: patient, beam geometry, image receptor, digital image, digital display."],
+    ["Explain how patient size, pathology and motion reduce spatial resolution, and how to compensate.", "Size and pathology (swelling, fractures) increase the effective OID, so there is more penumbra; compensate by increasing SID (e.g. 72-in lateral C-spine). Motion causes motion blur; reduce it with clear instructions or immobilization and shorter exposure time."],
+    ["Write the focal spot blur formula and calculate blur for a 0.6 mm focal spot, 100 cm SID and 10 cm OID.", "Blur = (focal spot × OID) ÷ SOD, with SOD = SID − OID = 90 cm. Blur = (0.6 × 10) ÷ 90 ≈ 0.067 mm."],
+    ["Explain Dell size, Dell pitch and fill factor.", "<b>Dell size:</b> the size of each detector element; smaller is better. <b>Pitch:</b> the distance between Dells; smaller is better. <b>Fill factor:</b> the X-ray-sensitive fraction of each Dell; larger (near 100%) is better. All are permanent and can't be changed by the operator."],
+    ["Explain matrix size, pixel size and the monitor standards.", "A larger matrix means smaller pixels and higher spatial resolution (1024×1024 is better than 40×40). Monitors: 3MP is the ACR minimum for general radiography; 5MP is the federal-law minimum for mammography; pixel pitch should be small; check with the SMPTE pattern."],
+    ["Calculate the actual heart width: SID 75 in, OID 4 in, heart image 12 cm.", "SOD = 75 − 4 = 71 in. MF = 75 ÷ 71 = 1.056. Actual width = 12 ÷ 1.056 = 11.36 cm. This avoids a false diagnosis of cardiomegaly."],
+    ["Compare foreshortening and elongation, and state the Law of Isometry.", "<b>Foreshortening:</b> anatomy looks shorter because it is not parallel to the IR; fix with positioning or the Law of Isometry. <b>Elongation:</b> anatomy looks longer because of tube or IR angulation. <b>Law of Isometry:</b> angle the CR half the angle between the object and the IR (e.g. femur at 30° → CR 15°)."]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

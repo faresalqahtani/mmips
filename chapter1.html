@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 – MIMPS Intro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "ch1",
+  title: "Chapter 1 · MIMPS Intro",
+  intro: `<p>From the "MIMPS Intro" video: what MIMPS is, why PACS was renamed, its parts, the image archive and broker, and the systems it talks to (RIS, HIS, EMR), plus DICOM.</p>`,
+  prev: ["index.html", "Home"],
+  next: ["chapter2.html", "Next Chapter"],
+  topics: [
+    {
+      title: "What is MIMPS? PACS → MIMPS and the 21st Century Cures Act",
+      html: `
+<p><b>MIMPS</b> = <b>M</b>edical <b>I</b>mage <b>M</b>anagement &amp; <b>P</b>rocessing <b>S</b>ystem.</p>
+<p>It is the system that <b>stores, manages, processes and lets us view</b> digital medical images, and it replaced the old film <b>image archive</b> (folders and filing cabinets).</p>
+<h3>Why the name changed</h3>
+<ul>
+<li>The old name was <b>PACS</b> = <b>P</b>icture <b>A</b>rchiving &amp; <b>C</b>ommunication <b>S</b>ystem.</li>
+<li>Under the <b>21st Century Cures Act</b>, <b>software functions related to image and information storage or archiving are no longer regulated by the FDA</b>.</li>
+<li>But <b>software that relates to the processing, manipulation and review of images and information is still regulated by the FDA</b>.</li>
+<li>So PACS → <b>MIMPS</b>, a name that highlights the regulated part: <b>management and processing</b>.</li>
+</ul>
+<div class="box"><b>One-line summary</b>Storage only = not FDA-regulated. Processing, manipulation and review = FDA-regulated. MIMPS does both, so it got the new name.</div>`,
+      quiz: [
+        ["MIMPS stands for:", "Medical Image Management & Processing System", "Medical Imaging Monitor & Printing System", "Multiple Image Management & Picture Storage", "Medical Information Management & Patient System"],
+        ["MIMPS was previously known as:", "PACS", "RIS", "HIS", "DICOM"],
+        ["According to the 21st Century Cures Act, software for image storage or archiving is:", "No longer regulated by the FDA", "Regulated more strictly by the FDA", "Banned", "Regulated by DICOM"],
+        ["Which software is still regulated by the FDA?", "Software for processing, manipulation and review of images", "Software for storage only", "Email software", "Scheduling software"],
+        ["PACS stands for:", "Picture Archiving & Communication System", "Patient Archive & Care System", "Picture Analysis & Coding Standard", "Processing And Communication Server"]
+      ]
+    },
+    {
+      title: "Parts of MIMPS, the image archive and the MIMPS broker",
+      html: `
+<h3>MIMPS components</h3>
+<ul>
+<li><b>Acquisition devices</b>: the machines that make the images (e.g. the X-ray room, the CT scanner).</li>
+<li><b>The workstation</b>: computers where images are viewed and processed (e.g. reading stations).</li>
+<li><b>The network</b>: connects everything together.</li>
+<li><b>Archive servers</b>: where images are stored.</li>
+</ul>
+<h3>Image archive and database</h3>
+<ul>
+<li>Old film archive: folders and filing cabinets.</li>
+<li>Now: the <b>MIMPS database</b>.</li>
+<li>Storage is divided into <b>short-term storage</b> (recent exams, fast access) and <b>long-term storage</b> (older exams kept for years).</li>
+</ul>
+<h3>The MIMPS broker</h3>
+<p>Picture MIMPS traffic as cars entering a <b>roundabout</b>. The <b>MIMPS broker</b> sits at the roundabout and <b>directs information</b> between the MIMPS database and the other hospital systems: the <b>HIS</b>, <b>RIS</b> and <b>EMR</b>.</p>`,
+      quiz: [
+        ["Which is an example of an acquisition device?", "A CT scanner", "A filing cabinet", "A router", "The EMR"],
+        ["Which list contains only MIMPS components?", "Acquisition devices, workstation, network, archive servers", "Folders, cabinets, film, light box", "RIS, HIS, EMR, Epic", "Hub, bridge, router, cloud"],
+        ["In MIMPS, the old film image archive has been replaced by the:", "MIMPS database", "Filing cabinet", "Light box", "Darkroom"],
+        ["The two types of image storage shown are:", "Short-term and long-term storage", "Hot and cold storage", "Wet and dry storage", "Paper and film storage"],
+        ["The part that directs information between the MIMPS database and other systems is the:", "MIMPS broker", "Hub", "Acquisition device", "Reading station"]
+      ]
+    },
+    {
+      title: "RIS, HIS and EMR",
+      html: `
+<table>
+<tr><th>System</th><th>Full name</th><th>What it does</th></tr>
+<tr><td><b>RIS</b></td><td><b>R</b>adiology <b>I</b>nformation <b>S</b>ystem</td><td><b>Registering patients for exams</b> · <b>feeding work lists</b> · <b>generating exam accession numbers</b></td></tr>
+<tr><td><b>HIS</b></td><td><b>H</b>ospital <b>I</b>nformation <b>S</b>ystem</td><td>Manages <b>operational and healthcare data for the wider clinical setting</b> (the whole hospital)</td></tr>
+<tr><td><b>EMR</b></td><td><b>E</b>lectronic <b>M</b>edical <b>R</b>ecord</td><td>Contains <b>all of the standard medical and clinical data gathered in one provider's office</b>. Examples: <b>Cerner</b>, <b>Epic</b></td></tr>
+</table>
+<div class="box"><b>Size trick</b>RIS = radiology department only. HIS = the whole hospital. EMR = one patient's chart from one provider.</div>
+<div class="box"><b>Accession number</b>A unique number the RIS gives each exam, so the images in MIMPS match the right order and patient.</div>`,
+      quiz: [
+        ["Generating exam accession numbers is a job of the:", "RIS", "HIS", "EMR", "Router"],
+        ["The system that manages operational and healthcare data for the wider clinical setting is the:", "HIS", "RIS", "EMR", "DICOM"],
+        ["Cerner and Epic are examples of:", "EMR systems", "Network switches", "Acquisition devices", "Monitors"],
+        ["The EMR contains:", "All standard medical and clinical data gathered in one provider's office", "Only radiology work lists", "Only images", "Only billing for the hospital"],
+        ["Feeding work lists to the modalities is a function of the:", "RIS", "EMR", "Hub", "Cloud"]
+      ]
+    },
+    {
+      title: "DICOM",
+      html: `
+<p><b>DICOM</b> = <b>D</b>igital <b>I</b>maging &amp; <b>CO</b>mmunications in <b>M</b>edicine.</p>
+<ul>
+<li><b>Designed to function on all MIMPS systems.</b></li>
+<li><b>Acts as a universal language</b>, so equipment and software from different companies can share images and data.</li>
+<li><b>HIPAA compliant</b>: it protects patient privacy.</li>
+</ul>
+<div class="box"><b>Simple picture</b>If every X-ray machine "spoke" a different language, the MIMPS couldn't read their images. DICOM is the shared language everyone speaks.</div>`,
+      quiz: [
+        ["DICOM stands for:", "Digital Imaging & Communications in Medicine", "Digital Image Compression Method", "Data In Computer Operating Mode", "Diagnostic Imaging Center Of Medicine"],
+        ["DICOM acts as a:", "Universal language", "Hospital information system", "Network router", "Storage cabinet"],
+        ["DICOM is designed to function on:", "All MIMPS systems", "Only one vendor's equipment", "Only the EMR", "Only film systems"],
+        ["DICOM is described as compliant with:", "HIPAA", "OSHA", "NCRP 13", "FCPA"],
+        ["Why is a universal language like DICOM important?", "So equipment from different makers can share images", "To make images black and white", "To replace the radiologist", "To slow down the network"]
+      ]
+    }
+  ],
+  review: [
+    ["Which part of MIMPS relates to processing and is still FDA-regulated?", "Software for processing, manipulation and review of images", "Storage-only software", "The filing cabinet", "The hospital cafeteria system"],
+    ["The law that changed FDA regulation of storage/archiving software is the:", "21st Century Cures Act", "Wagner Act", "Civil Rights Act", "HIPAA Act of 1935"],
+    ["The X-ray room is an example of a(n):", "Acquisition device", "Archive server", "Broker", "EMR"],
+    ["Where are images viewed and processed?", "The workstation", "The broker", "The RIS", "The hub"],
+    ["Where are images stored long-term?", "Archive servers / long-term storage", "The acquisition device", "The EMR", "The router"],
+    ["In the roundabout picture, the MIMPS broker connects MIMPS to:", "HIS, RIS and EMR", "Only the X-ray tube", "Only the internet", "Only the printer"],
+    ["Recent exams kept for quick access are in:", "Short-term storage", "Long-term storage", "The EMR", "The hub"],
+    ["Registering patients for exams is a job of the:", "RIS", "HIS", "EMR", "DICOM"],
+    ["Which system covers the widest area (the whole clinical setting)?", "HIS", "RIS", "DICOM", "A workstation"],
+    ["Which is an EMR vendor?", "Epic", "Cisco", "Clover", "SMPTE"],
+    ["\"Acts as a universal language\" describes:", "DICOM", "RIS", "HIS", "EMR"],
+    ["\"Contains all standard medical and clinical data from one provider's office\" describes:", "EMR", "RIS", "HIS", "MIMPS broker"],
+    ["What replaced folders and filing cabinets?", "The MIMPS database", "The hub", "The EMR", "Light boxes"],
+    ["The network in MIMPS:", "Connects all components together", "Takes the X-ray image", "Registers the patient", "Prints the report"],
+    ["The RIS feeds work lists to:", "The imaging equipment so technologists know which exams to do", "The cafeteria", "The internet", "The EMR only"],
+    ["Which acronym belongs to the old name?", "PACS", "MIMPS", "DICOM", "HIS"],
+    ["Which describes DICOM correctly?", "Designed for all MIMPS systems and HIPAA compliant", "A type of monitor", "A kind of network switch", "A brand of EMR"],
+    ["An accession number is generated by the:", "RIS", "EMR", "Router", "Workstation"],
+    ["Which systems' colours were red, yellow and green in the broker roundabout?", "HIS, RIS and EMR", "Hub, bridge and router", "LAN, WAN and cloud", "SID, OID and SOD"],
+    ["Which is NOT a MIMPS component listed in the video?", "Light box", "Acquisition devices", "The network", "Archive servers"]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>

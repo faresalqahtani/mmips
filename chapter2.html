@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 – MIMPS Networking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+window.PAGE = {
+  id: "ch2",
+  title: "Chapter 2 · MIMPS Networking",
+  intro: `<p>From the "MIMPS Networking" video: LAN vs WAN, intranet/extranet/internet, hubs, bridges and routers, and server-based vs cloud-based systems.</p>`,
+  prev: ["chapter1.html", "Previous Chapter"],
+  next: ["chapter3.html", "Next Chapter"],
+  topics: [
+    {
+      title: "The MIMPS network: LAN and WAN",
+      html: `
+<p>A <b>MIMPS network</b> = <b>computers that are connected through one another</b>, so images and data can move between them.</p>
+<table>
+<tr><th></th><th>Local Area Network (LAN)</th><th>Wide Area Network (WAN)</th></tr>
+<tr><td>Who</td><td><b>Single organization</b></td><td><b>Multiple organizations</b></td></tr>
+<tr><td>Distance</td><td>Information <b>does not travel far</b></td><td>Information <b>travels far</b></td></tr>
+<tr><td>Security</td><td><b>Stronger</b> security</td><td><b>Lower</b> security</td></tr>
+<tr><td>Used for</td><td>A <b>small facility</b></td><td>A <b>larger facility</b></td></tr>
+</table>
+<div class="box"><b>Remember</b>Local = close, single, safer. Wide = far, many, riskier.</div>`,
+      quiz: [
+        ["A MIMPS network is best described as:", "Computers connected through one another", "A single X-ray machine", "A filing cabinet", "A monitor"],
+        ["A LAN usually serves:", "A single organization", "Multiple organizations", "The whole world", "Only the cloud"],
+        ["Which network has stronger security?", "LAN", "WAN", "Internet", "Both are equal"],
+        ["In a WAN, information:", "Travels far", "Does not travel far", "Never leaves one room", "Cannot be shared"],
+        ["Which network is typical for a larger facility?", "WAN", "LAN", "Hub", "Intranet only"]
+      ]
+    },
+    {
+      title: "Intranet, extranet and internet",
+      html: `
+<table>
+<tr><th>Network</th><th>What it does</th></tr>
+<tr><td><b>Intranet</b></td><td>Creates connections <b>inside of an organization</b></td></tr>
+<tr><td><b>Extranet</b></td><td><b>Internally managed</b> network · <b>limited connectivity</b> to other networks · creates connections <b>beyond an organization</b></td></tr>
+<tr><td><b>Internet</b></td><td>Creates connections <b>between an organization and computers around the world</b></td></tr>
+</table>
+<div class="box"><b>Example</b>Intranet: the radiology department and the ER in one hospital share images. Extranet: the hospital lets a partner clinic access some images through a controlled link. Internet: connecting to the whole world.</div>`,
+      quiz: [
+        ["A network that creates connections inside an organization is the:", "Intranet", "Extranet", "Internet", "WAN"],
+        ["An internally managed network with limited connectivity to other networks is the:", "Extranet", "Intranet", "Internet", "Hub"],
+        ["The network that connects an organization with computers around the world is the:", "Internet", "Intranet", "Extranet", "LAN"],
+        ["The extranet creates connections:", "Beyond an organization (in a limited, managed way)", "Only inside one room", "With no control at all", "Only with the X-ray tube"],
+        ["A hospital gives a partner clinic controlled access to some images. This is most like an:", "Extranet", "Intranet", "Internet", "Hub"]
+      ]
+    },
+    {
+      title: "Network switches: hub, bridge and router",
+      html: `
+<table>
+<tr><th>Device</th><th>How it works</th><th>Security</th></tr>
+<tr><td><b>Hub</b></td><td><b>Passive device</b>. Allows all connected computers to transmit and receive data.</td><td><b>Low</b> (red)</td></tr>
+<tr><td><b>Bridge</b></td><td><b>Active device</b>. <b>Examines and filters all data.</b></td><td><b>Medium</b> (yellow)</td></tr>
+<tr><td><b>Router</b></td><td>Examines and filters all data, and <b>limits the scope of data by identifying the sender and the recipient</b>.</td><td><b>High</b> (green)</td></tr>
+</table>
+<p><b>Multiple switches = more bandwidth.</b> A large organization with several buildings uses many routers so more data can move at once.</p>
+<div class="box"><b>Security ladder</b>Hub &lt; Bridge &lt; Router. The more the device checks the data, the more secure it is.</div>`,
+      quiz: [
+        ["Which network switch is a passive device?", "Hub", "Bridge", "Router", "Server"],
+        ["Which device is active and examines and filters all data, with medium security?", "Bridge", "Hub", "Internet", "Workstation"],
+        ["Which device limits the scope of data by identifying the sender and the recipient?", "Router", "Hub", "Bridge", "Cloud"],
+        ["Order the switches from lowest to highest security:", "Hub, bridge, router", "Router, bridge, hub", "Bridge, hub, router", "Hub, router, bridge"],
+        ["Using multiple switches gives:", "More bandwidth", "Less bandwidth", "No network", "Lower image quality"]
+      ]
+    },
+    {
+      title: "Server-based vs cloud-based systems",
+      html: `
+<h3>Server-based systems</h3>
+<p>Image → <b>server</b> → <b>reading station</b>.</p>
+<ul>
+<li><b>Any exam can be opened from any MIMPS workstation.</b></li>
+<li><b>Only one radiologist can open the exam at a time.</b></li>
+<li><b>All prior exams are immediately accessible</b> to the radiologists.</li>
+<li>Made of <b>MIMPS servers</b> and <b>MIMPS reading stations</b>.</li>
+</ul>
+<h3>Cloud-based systems</h3>
+<ul>
+<li>Exams can be viewed <b>from any computer with access to the cloud</b> (internet access).</li>
+<li><b>Not diagnostic quality</b> on an ordinary computer.</li>
+<li>Made of MIMPS servers, MIMPS reading stations, and <b>access by any computer with internet</b>.</li>
+<li>The speed of a cloud MIMPS network depends on <b>internet speed (Mbps)</b>: <b>fast internet = fast MIMPS</b>, <b>slow internet = slow MIMPS</b>.</li>
+</ul>`,
+      quiz: [
+        ["In a server-based system, how many radiologists can open the same exam at a time?", "Only one", "Unlimited", "Two", "None"],
+        ["In a server-based system, prior exams are:", "Immediately accessible to the radiologists", "Deleted after reading", "Only on film", "Unavailable"],
+        ["Cloud-based systems can be accessed from:", "Any computer with internet access", "Only the X-ray room", "Only one workstation", "No computers"],
+        ["A drawback of viewing cloud exams on any computer is that it is:", "Not diagnostic quality", "Too expensive", "Illegal", "Always slower than film"],
+        ["The speed of a cloud-based MIMPS network depends on:", "Internet speed (Mbps)", "The kVp", "The SID", "The patient size"]
+      ]
+    }
+  ],
+  review: [
+    ["Which network type has lower security?", "WAN", "LAN", "Intranet", "Router-protected LAN"],
+    ["\"Single organization, information does not travel far\" describes a:", "LAN", "WAN", "Internet", "Cloud"],
+    ["\"Multiple organizations, information travels far\" describes a:", "WAN", "LAN", "Hub", "Intranet"],
+    ["A LAN is shown for a ___ facility and a WAN for a ___ facility.", "Small / larger", "Larger / small", "Film / digital", "Rural / urban only"],
+    ["Which network type connects departments within one hospital?", "Intranet", "Extranet", "Internet", "None"],
+    ["Which is internally managed with limited connectivity to other networks?", "Extranet", "Internet", "Hub", "Intranet"],
+    ["Which network type has the widest reach?", "Internet", "Intranet", "Extranet", "LAN"],
+    ["A hub:", "Allows all connected computers to transmit and receive data", "Filters all data", "Identifies sender and recipient", "Stores images"],
+    ["A bridge is described as:", "An active device that examines and filters all data", "A passive device", "A cloud service", "An EMR"],
+    ["Which device offers the highest security?", "Router", "Hub", "Bridge", "Extranet"],
+    ["A large organization spread over many buildings benefits from multiple switches because they give:", "More bandwidth", "Less security", "Lower image quality", "Fewer computers"],
+    ["In server-based systems, the image goes from the acquisition device to the:", "Server, then the reading station", "Cloud only", "EMR only", "Router only"],
+    ["\"Any exam can be opened from any MIMPS workstation\" describes:", "Server-based systems", "A hub", "Film archives", "The EMR"],
+    ["A radiologist tries to open an exam that another radiologist already has open on a server-based system. What happens?", "It cannot be opened (only one at a time)", "Both edit it", "It is deleted", "It opens in the cloud"],
+    ["Cloud-based systems consist of MIMPS servers, reading stations, and:", "Access by any computer with internet", "A filing cabinet", "A hub only", "A light box"],
+    ["Which statement about cloud viewing is true?", "Viewing on an ordinary computer is not diagnostic quality", "It is always diagnostic quality", "It needs no internet", "Only one computer can access it"],
+    ["If internet speed drops, a cloud MIMPS network becomes:", "Slower", "Faster", "Unchanged", "More secure"],
+    ["Which security bar colour matched the hub?", "Red (low)", "Green (high)", "Yellow (medium)", "Blue"],
+    ["Which networking item is NOT a network switch type from the video?", "Extranet", "Hub", "Bridge", "Router"],
+    ["The router limits the scope of data by:", "Identifying the sender and the recipient", "Sending data to everyone", "Deleting all data", "Lowering bandwidth"]
+  ]
+};
+</script>
+<script src="app.js"></script>
+</body>
+</html>
